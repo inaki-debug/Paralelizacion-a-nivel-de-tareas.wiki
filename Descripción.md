@@ -5,3 +5,7 @@ Se crearon 4 funciones las cuales aplican distintas operaciones a la imágen de 
 ### hola
 hdhd
 
+## hola
+kdkd
+# holaa
+dwjdw
