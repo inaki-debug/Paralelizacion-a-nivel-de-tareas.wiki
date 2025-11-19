@@ -7,7 +7,20 @@ Se logró un tiempo de ejecución de `411.6398` segundos.
 
 ## Imágenes de ejemplo
 ### Original
-/home/inaki/Documents/act/img_in/28.bmp
+<img width="1406" height="853" alt="imagen" src="https://github.com/user-attachments/assets/4176c13d-3ec3-4514-b50f-4069783ae75f" />
+
+### `gray`
+<img width="1406" height="853" alt="imagen" src="https://github.com/user-attachments/assets/3839a1d3-4e88-429b-b08d-aad14459caee" />
+
+### `inv_gray`
+<img width="1406" height="853" alt="imagen" src="https://github.com/user-attachments/assets/88f2c72e-5625-40da-aea6-d080908b4158" />
+
+### `inv_gray_hor`
+<img width="1406" height="853" alt="imagen" src="https://github.com/user-attachments/assets/c451afb2-d456-414d-895d-3ec5ee0b96fe" />
+
+### `blur1`
+<img width="1406" height="853" alt="imagen" src="https://github.com/user-attachments/assets/0ebbebc0-703c-4c34-a417-bce78c668418" />
+
 
 
 
