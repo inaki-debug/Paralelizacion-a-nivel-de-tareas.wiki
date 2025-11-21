@@ -4,6 +4,10 @@
 4. Después de comprobar que hayan funcionado correctamente las funciones, se agregó la directva `#pragma omp parallel for` a los bucles for de cada función que hicieran el proceso de modificación de la imágen.
 5. Se definió el número de hilos en el archivo `comb.h` el cual fue de 50. El número de hilos se determinó principalmente por la cantidad de núcleos físicos y lógicos del CPU. Además, depende de la carga de trabajo, el tamaño de los datos y el objetivo de rendimiento. A pesar de la elección de usar 50 hilos, para calcular el número óptimo se debe considerar la arquitectura de la máquina como sus núcleos, tamaño de los buffers, saturación del scheduler.
 6. En el archivo `para.c`se definió el mismo número de hilos con `omp_set_num_threads(NUM_THREADS)` para ser utilizados en la paralelización de las llamadas a la función `all`. 
-7. Para paralelizar las llamadas a la función `all`, se utilizó `#pragma omp parallel` y `#pragma omp sections` para que cada llamada a la función sea una sección la cual pueda ser paralelizada. Es decir que tenemos 30 secciones ya que son 30 imágenes las que se van a procesar.
+7. Para paralelizar las llamadas a la función `all`, se utilizó paralelización con funciones de OpenMP para que cada llamada a la función sea una sección la cual pueda ser paralelizada. Es decir que tenemos 30 secciones ya que son 30 imágenes las que se van a procesar. 
+Las partes críticas donde se usó la paralelización fueron:
+* Los bucles donde se procesan pixeles, paralelizados con `#pragma omp parallel for`
+* La región de tareas donde se ejecutan las 30 imágenes con `#pragma omp parallel` y `#pragma omp sections`
+Estas áreas deben garantizar que no haya escritura simultánea en los mismos buffers, lo cual sí se cumplió debido a que cada hilo trabaja con su propia imágen. 
 8. Se ejecuta el programa con `gcc para.c -fopenmp` y se mide el tiempo con `omp_get_wtime()`. 
 9. Se eligió paralelismo a nivel de tareas porque cada imagen es independiente y puede procesarse en paralelo sin compartir datos. Cuando se ejecutan todas las funciones con la función `all()` se busca maximizar el uso del CPU. 
