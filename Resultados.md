@@ -2,7 +2,16 @@ Se lograron procesar las 30 imágenes correctamente con 50 hilos y 57 del valor 
 
 Las imágenes mantuvieron su integridad del formato BMP ya que no hay pérdidas de pixeles ni hay imágenes que se observaran fuera de lo común. 
 
+Para lograr este objetivo, se utilizó un equipo con las siguientes características:
+* CPU AMD Ryzen 5 5000 series
+* 8 Gb de RAM
+* Sistema Operativo Linux 
+* GPU Nvidia Geforce GTX 1050
+* Arquitectura de 64 bits
+
 Se logró un tiempo de ejecución de `411.6398` segundos. 
+
+Se utilizaron 50 hilos debido a que no habia mucha diferencia si se agregaban más. Si eran menores a 50, el tiempo de ejecución si era más lento, por lo que se encontró que lo óptimo fue esa cantidad. 
 <img width="351" height="32" alt="imagen" src="https://github.com/user-attachments/assets/2579fc3f-3bb2-4b43-81e9-530f0fff466d" />
 
 ## Imágenes de ejemplo
