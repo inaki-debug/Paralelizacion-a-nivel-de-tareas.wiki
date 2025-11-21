@@ -1,5 +1,8 @@
 El objetivo de esta práctica fue implementar un sistema que pueda procesar varias imágenes de gran tamaño a la vez de manera paralela y autilizando la biblioteca OpenMP  en lenguaje C. 
 
+### Imagnes de gran formato
+Una imagen de gran formato es aquella que posee una resolución muy alta, es decir, una gran cantidad de pixeles. Esto implica archivos con muchos datos de color por lo que es de un tamaño considerable. En este proyecto se usaron imágenes de por lo menos 2000 pixeles de alto y ancho. 
+
 Se crearon 4 funciones las cuales aplican distintas operaciones a la imágen de entrada:
 
 ### `gray`
@@ -22,3 +25,5 @@ Para este programa se utilizaron las siguientes herramientas:
 3. Imágenes de gran tamaño en formato BMP
 4. Librerias estándar `<time.h>` y función `<omp_get_wtime>` para medir el tiempo de ejecución. 
 
+## Librerias y malloc
+Las librerías estándar como `<stdlib.h>` y `<stdio.h>` permiten reservar memoria dinámica usando `malloc`. Esta función solicita espacio en el heap del sistema operativo, devolviendo un apuntador a un bloque de memoria que el programa puede utilizar libremente. Después se debe liberar esa memoria con `free()` para evitar fugas. Fue importante para este proyecto debido a que los buffers para almacenar datos pueden ocupar varios megabytes. 
